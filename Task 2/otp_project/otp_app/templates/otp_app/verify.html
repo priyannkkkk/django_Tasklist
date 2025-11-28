@@ -1,0 +1,19 @@
+{% extends "otp_app/base.html" %}
+{% block content %}
+<h2>Verify OTP</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>Encrypted (hex)
+    <input type="text" name="encrypted" placeholder="paste encrypted hex here" required>
+  </label>
+  <label>OTP
+    <input type="text" name="otp" placeholder="enter OTP" required>
+  </label>
+  <button type="submit">Verify</button>
+</form>
+
+{% if status %}
+  <h3>Result</h3>
+  <pre>{{ status|default:"" }} - {{ message|default:"" }}</pre>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "otp_app/base.html" %}
+{% block content %}
+<h2>Request OTP</h2>
+<form method="post">
+  {% csrf_token %}
+  <label>OTP Type
+    <select name="type">
+      <option value="custom">Custom (2 caps, 2 special, 2 digits)</option>
+      <option value="numeric">Numeric (6 digits)</option>
+    </select>
+  </label>
+  <button type="submit">Generate OTP</button>
+</form>
+{% endblock %}

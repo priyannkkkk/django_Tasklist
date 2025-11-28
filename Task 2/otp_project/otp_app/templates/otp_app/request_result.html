@@ -1,0 +1,14 @@
+{% extends "otp_app/base.html" %}
+{% block content %}
+<h2>OTP Generated</h2>
+<p class="muted">For demo we show OTP. In production, send via SMS/Email.</p>
+<label>OTP (demo):</label>
+<pre>{{ otp_display }}</pre>
+
+<label>Encrypted (hex):</label>
+<pre>{{ encrypted }}</pre>
+
+<p style="margin-top:10px;">
+  <a href="{% url 'web_verify' %}"><button>Verify OTP</button></a>
+</p>
+{% endblock %}
